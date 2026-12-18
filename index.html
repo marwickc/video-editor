@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Editör</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Video Editör</h1>
+  <div class="actions">
+    <button id="btnImport">Video Yükle</button>
+    <button id="btnExport" disabled>Dışa Aktar</button>
+    <button id="btnReset">Sıfırla</button>
+  </div>
+</header>
+<main class="workspace">
+  <section class="preview">
+    <canvas id="canvas" width="1280" height="720"></canvas>
+    <div class="controls">
+      <button id="btnPlay">▶</button>
+      <input type="range" id="scrub" min="0" max="100" value="0">
+      <span id="timeLabel">00:00 / 00:00</span>
+    </div>
+  </section>
+  <aside class="panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="trim">Kırp</button>
+      <button class="tab" data-tab="text">Metin</button>
+      <button class="tab" data-tab="filter">Filtre</button>
+      <button class="tab" data-tab="audio">Ses</button>
+    </div>
+    <div class="tab-content active" id="tab-trim">
+      <label>Başlangıç <input type="number" id="trimStart" value="0" step="0.1" min="0"></label>
+      <label>Bitiş <input type="number" id="trimEnd" value="0" step="0.1" min="0"></label>
+      <button id="btnApplyTrim">Uygula</button>
+    </div>
+    <div class="tab-content" id="tab-text">
+      <label>Metin <input type="text" id="txtContent" placeholder="Metin girin"></label>
+      <label>Boyut <input type="range" id="txtSize" min="12" max="120" value="48"></label>
+      <label>Renk <input type="color" id="txtColor" value="#ffffff"></label>
+      <label>X <input type="range" id="txtX" min="0" max="100" value="50"></label>
+      <label>Y <input type="range" id="txtY" min="0" max="100" value="50"></label>
+      <label>Başlangıç <input type="number" id="txtStart" value="0" step="0.1" min="0"></label>
+      <label>Bitiş <input type="number" id="txtEnd" value="5" step="0.1" min="0"></label>
+      <button id="btnAddText">Metin Ekle</button>
+      <ul id="textList"></ul>
+    </div>
+    <div class="tab-content" id="tab-filter">
+      <label>Parlaklık <input type="range" id="fBright" min="0" max="200" value="100"></label>
+      <label>Kontrast <input type="range" id="fContrast" min="0" max="200" value="100"></label>
+      <label>Doygunluk <input type="range" id="fSat" min="0" max="200" value="100"></label>
+      <label>Gri <input type="checkbox" id="fGray"></label>
+      <label>Sepya <input type="checkbox" id="fSepia"></label>
+      <button id="btnResetFilter">Filtreyi Sıfırla</button>
+    </div>
+    <div class="tab-content" id="tab-audio">
+      <label>Ses <input type="range" id="volume" min="0" max="100" value="100"></label>
+      <label>Hız <input type="range" id="speed" min="25" max="200" value="100"></label>
+      <button id="btnMute">Sessize Al</button>
+    </div>
+  </aside>
+</main>
+<input type="file" id="fileInput" accept="video/*" hidden>
+<script src="app.js"></script>
+</body>
+</html>
