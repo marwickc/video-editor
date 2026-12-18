@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video Editör</title>
+<title>Video Editör Pro</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <h1>Video Editör</h1>
+  <h1>Video Editör <span class="badge">Pro</span></h1>
   <div class="actions">
-    <button id="btnImport">Video Yükle</button>
+    <button id="btnImport">+ Video Ekle</button>
+    <button id="btnSaveProject">Projeyi Kaydet</button>
+    <button id="btnLoadProject">Proje Yükle</button>
+    <select id="exportFormat"><option value="webm">WebM</option><option value="mp4">MP4</option></select>
     <button id="btnExport" disabled>Dışa Aktar</button>
     <button id="btnReset">Sıfırla</button>
   </div>
@@ -20,49 +23,107 @@
     <canvas id="canvas" width="1280" height="720"></canvas>
     <div class="controls">
       <button id="btnPlay">▶</button>
-      <input type="range" id="scrub" min="0" max="100" value="0">
+      <button id="btnPrevClip" title="Önceki klip">⏮</button>
+      <button id="btnNextClip" title="Sonraki klip">⏭</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0">
       <span id="timeLabel">00:00 / 00:00</span>
+      <span id="clipLabel">Klip 0/0</span>
     </div>
+    <div class="timeline" id="timeline"></div>
   </section>
   <aside class="panel">
     <div class="tabs">
-      <button class="tab active" data-tab="trim">Kırp</button>
+      <button class="tab active" data-tab="clips">Klipler</button>
+      <button class="tab" data-tab="trim">Kırp</button>
       <button class="tab" data-tab="text">Metin</button>
       <button class="tab" data-tab="filter">Filtre</button>
       <button class="tab" data-tab="audio">Ses</button>
+      <button class="tab" data-tab="tts">Seslendirme</button>
+      <button class="tab" data-tab="stickers">Sticker</button>
     </div>
-    <div class="tab-content active" id="tab-trim">
+    <div class="tab-content active" id="tab-clips">
+      <p class="hint">Klipleri sırayla birleştirir. Sürükle-bırak ile sıralayabilirsin.</p>
+      <ul id="clipList" class="list"></ul>
+      <label>Geçiş <select id="transitionType"><option value="none">Yok</option><option value="fade">Fade</option><option value="slide">Slide</option></select></label>
+      <label>Süre (sn) <input type="number" id="transitionDur" value="0.5" step="0.1" min="0" max="3"></label>
+    </div>
+    <div class="tab-content" id="tab-trim">
       <label>Başlangıç <input type="number" id="trimStart" value="0" step="0.1" min="0"></label>
       <label>Bitiş <input type="number" id="trimEnd" value="0" step="0.1" min="0"></label>
+      <label>Döndür <select id="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+      <label><input type="checkbox" id="mirror"> Aynala</label>
       <button id="btnApplyTrim">Uygula</button>
     </div>
     <div class="tab-content" id="tab-text">
       <label>Metin <input type="text" id="txtContent" placeholder="Metin girin"></label>
-      <label>Boyut <input type="range" id="txtSize" min="12" max="120" value="48"></label>
+      <label>Font <select id="txtFont">
+        <option value="system-ui,sans-serif">Sistem</option>
+        <option value="'Arial',sans-serif">Arial</option>
+        <option value="'Georgia',serif">Georgia</option>
+        <option value="'Courier New',monospace">Courier</option>
+        <option value="'Impact',sans-serif">Impact</option>
+        <option value="'Comic Sans MS',cursive">Comic Sans</option>
+        <option value="'Times New Roman',serif">Times</option>
+        <option value="'Verdana',sans-serif">Verdana</option>
+      </select></label>
+      <label>Boyut <input type="range" id="txtSize" min="12" max="160" value="56"></label>
       <label>Renk <input type="color" id="txtColor" value="#ffffff"></label>
+      <label>Arka plan <input type="color" id="txtBg" value="#000000"></label>
+      <label><input type="checkbox" id="txtBgOn"> Arka plan kutusu</label>
+      <label><input type="checkbox" id="txtShadow" checked> Gölge</label>
+      <label>Animasyon <select id="txtAnim"><option value="none">Yok</option><option value="fade">Fade</option><option value="slide">Slide</option><option value="pop">Pop</option></select></label>
       <label>X <input type="range" id="txtX" min="0" max="100" value="50"></label>
       <label>Y <input type="range" id="txtY" min="0" max="100" value="50"></label>
       <label>Başlangıç <input type="number" id="txtStart" value="0" step="0.1" min="0"></label>
       <label>Bitiş <input type="number" id="txtEnd" value="5" step="0.1" min="0"></label>
       <button id="btnAddText">Metin Ekle</button>
-      <ul id="textList"></ul>
+      <ul id="textList" class="list"></ul>
     </div>
     <div class="tab-content" id="tab-filter">
       <label>Parlaklık <input type="range" id="fBright" min="0" max="200" value="100"></label>
       <label>Kontrast <input type="range" id="fContrast" min="0" max="200" value="100"></label>
       <label>Doygunluk <input type="range" id="fSat" min="0" max="200" value="100"></label>
-      <label>Gri <input type="checkbox" id="fGray"></label>
-      <label>Sepya <input type="checkbox" id="fSepia"></label>
+      <label>Hue <input type="range" id="fHue" min="0" max="360" value="0"></label>
+      <label>Bulanıklık <input type="range" id="fBlur" min="0" max="10" value="0"></label>
+      <label><input type="checkbox" id="fGray"> Gri</label>
+      <label><input type="checkbox" id="fSepia"> Sepya</label>
+      <label><input type="checkbox" id="fInvert"> Negatif</label>
       <button id="btnResetFilter">Filtreyi Sıfırla</button>
     </div>
     <div class="tab-content" id="tab-audio">
       <label>Ses <input type="range" id="volume" min="0" max="100" value="100"></label>
       <label>Hız <input type="range" id="speed" min="25" max="200" value="100"></label>
+      <label><input type="checkbox" id="reverse"> Ters çevir (deneysel)</label>
       <button id="btnMute">Sessize Al</button>
+      <button id="btnExtractAudio">Sesi Çıkar (WAV)</button>
+    </div>
+    <div class="tab-content" id="tab-tts">
+      <p class="hint">Metni sese çevirip videoya ekler (Web Speech API).</p>
+      <label>Metin <textarea id="ttsText" rows="3" placeholder="Seslendirilecek metin..."></textarea></label>
+      <label>Dil <select id="ttsLang"><option value="tr-TR">Türkçe</option><option value="en-US">English</option><option value="de-DE">Deutsch</option><option value="fr-FR">Français</option></select></label>
+      <label>Hız <input type="range" id="ttsRate" min="50" max="200" value="100"></label>
+      <label>Perde <input type="range" id="ttsPitch" min="0" max="200" value="100"></label>
+      <label>Başlangıç (sn) <input type="number" id="ttsStart" value="0" step="0.1" min="0"></label>
+      <button id="btnSpeak">Dinle</button>
+      <button id="btnRecordTTS">Kaydet ve Ekle</button>
+      <ul id="ttsList" class="list"></ul>
+    </div>
+    <div class="tab-content" id="tab-stickers">
+      <p class="hint">Emoji veya resim sticker ekle.</p>
+      <div class="emoji-grid" id="emojiGrid"></div>
+      <label>Boyut <input type="range" id="stSize" min="32" max="300" value="120"></label>
+      <label>X <input type="range" id="stX" min="0" max="100" value="50"></label>
+      <label>Y <input type="range" id="stY" min="0" max="100" value="50"></label>
+      <label>Başlangıç <input type="number" id="stStart" value="0" step="0.1" min="0"></label>
+      <label>Bitiş <input type="number" id="stEnd" value="5" step="0.1" min="0"></label>
+      <button id="btnAddSticker">Sticker Ekle</button>
+      <ul id="stickerList" class="list"></ul>
     </div>
   </aside>
 </main>
-<input type="file" id="fileInput" accept="video/*" hidden>
+<input type="file" id="fileInput" accept="video/*" multiple hidden>
+<input type="file" id="projectInput" accept=".json" hidden>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
