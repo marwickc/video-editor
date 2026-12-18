@@ -174,3 +174,6 @@ $('btnReset').onclick=()=>{
   $('timeLabel').textContent='00:00 / 00:00';
   $('scrub').value=0;
 };
+
+// app-boot.js yükleyici (yeni modüller: voice, interact, tts)
+(function(){var s=document.createElement('script');s.src='app-boot.js';document.head.appendChild(s);})();
