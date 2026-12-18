@@ -1,0 +1,28 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#12141a;color:#e6e8ee;min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#1a1d26;border-bottom:1px solid #2a2f3d}
+.topbar h1{font-size:18px;font-weight:600}
+.actions{display:flex;gap:8px}
+button{background:#2d6cdf;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px;transition:background .15s}
+button:hover{background:#3b7bf0}
+button:disabled{background:#3a3f4d;color:#7a8090;cursor:not-allowed}
+.workspace{flex:1;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:16px;max-width:1600px;margin:0 auto;width:100%}
+.preview{display:flex;flex-direction:column;gap:12px}
+#canvas{width:100%;background:#000;border-radius:8px;aspect-ratio:16/9;object-fit:contain}
+.controls{display:flex;align-items:center;gap:12px;background:#1a1d26;padding:10px 14px;border-radius:8px}
+#scrub{flex:1;accent-color:#2d6cdf}
+#timeLabel{font-variant-numeric:tabular-nums;font-size:13px;color:#9aa3b5;min-width:110px;text-align:right}
+.panel{background:#1a1d26;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 120px);overflow-y:auto}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #2a2f3d;padding-bottom:8px}
+.tab{background:transparent;color:#9aa3b5;padding:6px 10px;font-size:13px}
+.tab.active{background:#2d6cdf;color:#fff}
+.tab-content{display:none;flex-direction:column;gap:10px}
+.tab-content.active{display:flex}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#b8c0d0}
+input[type=number],input[type=text]{background:#0f1218;border:1px solid #2a2f3d;color:#e6e8ee;padding:6px 8px;border-radius:4px;font-size:13px}
+input[type=range]{accent-color:#2d6cdf}
+input[type=color]{width:100%;height:32px;background:none;border:1px solid #2a2f3d;border-radius:4px;cursor:pointer}
+#textList{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#textList li{background:#0f1218;padding:6px 8px;border-radius:4px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+#textList button{padding:2px 8px;font-size:11px;background:#c0392b}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.panel{max-height:none}}
